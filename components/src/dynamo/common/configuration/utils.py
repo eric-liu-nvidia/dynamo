@@ -86,7 +86,11 @@ def add_argument(
         value_type_for_env = arg_type
     if isinstance(default, list) and (arg_type is None or arg_type is str):
         value_type_for_env = None
-    default_with_env = env_or_default(env_var, default, value_type=value_type_for_env)
+    default_with_env = (
+        env_or_default(env_var, default, value_type=value_type_for_env)
+        if env_var is not None
+        else default
+    )
 
     names = [flag_name]
 
